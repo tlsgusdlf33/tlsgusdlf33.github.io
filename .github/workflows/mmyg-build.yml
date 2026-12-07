@@ -230,7 +230,7 @@ jobs:
           releaseFiles: mmyg-release-1.0.${{ env.VC }}.aab
           track: production
           status: completed
-          inAppUpdatePriority: 3
+          inAppUpdatePriority: 5
       - name: Remove Play key file
         if: always()
         run: rm -f "$RUNNER_TEMP/play-sa.json"
