@@ -5,12 +5,40 @@ name: 멍멍 용사단 빌드 (비공개 저장소 코드 사용)
 
 on:
   workflow_dispatch:
+  # 매일 한국 시간 오후 5시: 그날 준비된 아이디어 패치(비공개 저장소 prototype/daily/날짜.js)가 있으면 빌드·플레이 배포
+  schedule:
+    - cron: '0 8 * * *'
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.c.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tlsgusdlf33/Claude-M
+          token: ${{ secrets.MMYG_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: prototype/daily
+      - id: c
+        run: |
+          d=$(TZ=Asia/Seoul date +%F)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ -f "prototype/daily/$d.js" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; echo "오늘($d) 준비된 패치 없음: 빌드 건너뜀"; fi
+      # 이전 실행들의 공개 빌드 로그를 지운다 (실행 중인 자기 로그는 다음 실행 때 지워진다)
+      - name: Delete earlier build logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/workflows/mmyg-build.yml/runs?status=completed&per_page=30" --jq '.workflow_runs[].id' \
+            | while read -r id; do gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$id/logs" >/dev/null 2>&1 || true; done
   apk:
+    needs: check
+    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
       # 플레이 콘솔 버전 번호는 이전 빌드(최대 40번대)보다 커야 하므로 100번부터
