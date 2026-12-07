@@ -202,7 +202,7 @@ jobs:
         working-directory: pubcheck
         run: |
           bad=0
-          f=$(git ls-files | grep -E -i '\.(keystore|jks|p12|pem|key)$|signing\.env$|google-services\.json$|^android-app/|^prototype/|^tools/make-www|mmyg-(release|debug)' || true)
+          f=$(git ls-files | grep -E -i '\.(keystore|jks|p12|pem|key)$|signing\.env$|play-sa\.json$|google-services\.json$|^android-app/|^prototype/|^tools/make-www|mmyg-(release|debug)' || true)
           if [ -n "$f" ]; then echo "::error::보안/게임 코드 파일 발견:"; echo "$f"; bad=1; fi
           c=$(git grep -l -I -E 'storePassword|keyPassword|UPLOAD_PASS=|github_pat_|ghp_[A-Za-z0-9]{20}|BEGIN (RSA |EC )?PRIVATE KEY|var BAL=\{|function newGame\(' -- . ':!.github/workflows/mmyg-build.yml' || true)
           if [ -n "$c" ]; then echo "::error::비밀 값/게임 코드 의심 내용 발견:"; echo "$c"; bad=1; fi
@@ -211,3 +211,26 @@ jobs:
           [ $bad -eq 0 ] && echo "공개 저장소 검사 통과: 보안 자료·게임 코드 없음"
           exit $bad
 
+      # 구글 플레이 자동 업데이트: 서비스 계정 키(공개 저장소 Secrets 의 PLAY_SA_JSON, 또는 비공개 저장소 android-app/play-sa.json)로
+      # 새 AAB 를 프로덕션 트랙에 바로 올린다. 키가 없으면 이 단계는 건너뛴다. 키 내용은 기록에 찍지 않는다.
+      - name: Find Play service account key
+        id: play
+        env:
+          SA: ${{ secrets.PLAY_SA_JSON }}
+        run: |
+          f="$RUNNER_TEMP/play-sa.json"
+          if [ -n "$SA" ]; then printf '%s' "$SA" > "$f"; elif [ -f android-app/play-sa.json ]; then cp android-app/play-sa.json "$f"; fi
+          if [ -s "$f" ]; then echo "file=$f" >> "$GITHUB_OUTPUT"; echo "플레이 키 있음: 자동 업로드"; else echo "::warning::플레이 키 없음: 자동 업로드 건너뜀"; fi
+      - name: Upload to Google Play (production)
+        if: steps.play.outputs.file != ''
+        uses: r0adkll/upload-google-play@v1.1.3
+        with:
+          serviceAccountJson: ${{ steps.play.outputs.file }}
+          packageName: com.hulkmacaron.mmyg
+          releaseFiles: mmyg-release-1.0.${{ env.VC }}.aab
+          track: production
+          status: completed
+          inAppUpdatePriority: 3
+      - name: Remove Play key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play-sa.json"
