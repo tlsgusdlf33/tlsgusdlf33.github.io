@@ -5,9 +5,9 @@ name: 멍멍 용사단 빌드 (비공개 저장소 코드 사용)
 
 on:
   workflow_dispatch:
-  # 매일 한국 시간 오후 5시: 그날 준비된 아이디어 패치(비공개 저장소 prototype/daily/날짜.js)가 있으면 빌드·플레이 배포
+  # 매일 한국 시간 오후 5시 전후 (GitHub 예약 지연 대비 16:07 예약): 그날 준비된 아이디어 패치(비공개 저장소 prototype/daily/날짜.js)가 있으면 빌드·플레이 배포
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '7 7 * * *'
 
 permissions:
   contents: read
