@@ -1,0 +1,106 @@
+{
+  "round": 346,
+  "date": "2026-12-17",
+  "generated_at": "2026-12-10T10:20:36",
+  "based_on": 345,
+  "tickets": [
+    [
+      2,
+      "800441"
+    ],
+    [
+      4,
+      "284822"
+    ],
+    [
+      1,
+      "406934"
+    ],
+    [
+      3,
+      "507166"
+    ],
+    [
+      5,
+      "303369"
+    ]
+  ],
+  "coverage": {
+    "p_any": 0.5,
+    "p_5th_or_better": 0.005,
+    "p_4th_or_better": 0.0005,
+    "random_p_any": 0.40950999999999993,
+    "random_p_5th_or_better": 0.004990009995000988
+  },
+  "verification": {
+    "rounds": 345,
+    "group_p": 0.4300537514223278,
+    "min_digit_p": 0.15239140418839203,
+    "tests": 13,
+    "significant": [],
+    "backtest_best": "전체 핫(끝자리 빈도 상위)",
+    "backtest_best_validate_z": -0.9999999999999998,
+    "adopted": "균등 무작위 + 끝자리 분산"
+  },
+  "review": {
+    "round": 345,
+    "date": "2026-12-10",
+    "group": 4,
+    "number": "408182",
+    "bonus": "682465",
+    "rows": [
+      {
+        "ticket": [
+          4,
+          "512540"
+        ],
+        "tail": 0,
+        "rank": 0,
+        "bonus": false,
+        "prize": 0
+      },
+      {
+        "ticket": [
+          1,
+          "940431"
+        ],
+        "tail": 0,
+        "rank": 0,
+        "bonus": false,
+        "prize": 0
+      },
+      {
+        "ticket": [
+          5,
+          "473822"
+        ],
+        "tail": 1,
+        "rank": 7,
+        "bonus": false,
+        "prize": 1000
+      },
+      {
+        "ticket": [
+          2,
+          "690864"
+        ],
+        "tail": 0,
+        "rank": 0,
+        "bonus": false,
+        "prize": 0
+      },
+      {
+        "ticket": [
+          3,
+          "057996"
+        ],
+        "tail": 0,
+        "rank": 0,
+        "bonus": false,
+        "prize": 0
+      }
+    ],
+    "won": 1000,
+    "spent": 5000
+  }
+}

@@ -1,7 +1,7 @@
 {
   "round": 345,
   "date": "2026-12-10",
-  "generated_at": "2026-12-03T12:43:18",
+  "generated_at": "2026-12-07T01:57:59",
   "based_on": 344,
   "tickets": [
     [
@@ -42,65 +42,5 @@
     "backtest_best_validate_z": -0.9999999999999998,
     "adopted": "균등 무작위 + 끝자리 분산"
   },
-  "review": {
-    "round": 344,
-    "date": "2026-12-03",
-    "group": 2,
-    "number": "980317",
-    "bonus": "023986",
-    "rows": [
-      {
-        "ticket": [
-          5,
-          "444951"
-        ],
-        "tail": 0,
-        "rank": 0,
-        "bonus": false,
-        "prize": 0
-      },
-      {
-        "ticket": [
-          4,
-          "254352"
-        ],
-        "tail": 0,
-        "rank": 0,
-        "bonus": false,
-        "prize": 0
-      },
-      {
-        "ticket": [
-          2,
-          "922996"
-        ],
-        "tail": 0,
-        "rank": 0,
-        "bonus": false,
-        "prize": 0
-      },
-      {
-        "ticket": [
-          1,
-          "316227"
-        ],
-        "tail": 1,
-        "rank": 7,
-        "bonus": false,
-        "prize": 1000
-      },
-      {
-        "ticket": [
-          3,
-          "347908"
-        ],
-        "tail": 0,
-        "rank": 0,
-        "bonus": false,
-        "prize": 0
-      }
-    ],
-    "won": 1000,
-    "spent": 5000
-  }
+  "review": null
 }
